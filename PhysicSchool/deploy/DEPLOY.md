@@ -1,7 +1,7 @@
 # Деплой PhysicSchool
 
 Схема: **nginx (80) → gunicorn (unix-сокет) → Django**, база SQLite, статика через WhiteNoise.
-Сервер: Ubuntu 24.04, Python 3.12, `83.220.169.41`. Домена пока нет, работает по HTTP.
+Сервер: Ubuntu 24.04, Python 3.12, `153.76.173.3`. Домена пока нет, работает по HTTP.
 
 > На сервере также работает нужная программа (Docker-контейнеры на портах 442/tcp и
 > 48090/udp). Не останавливать и не менять эти контейнеры и их порты.
@@ -28,8 +28,8 @@
 ```
 DJANGO_SECRET_KEY=<случайная строка, секрет, в git не хранить>
 DJANGO_DEBUG=0
-DJANGO_ALLOWED_HOSTS=83.220.169.41
-DJANGO_CSRF_TRUSTED_ORIGINS=http://83.220.169.41
+DJANGO_ALLOWED_HOSTS=153.76.173.3
+DJANGO_CSRF_TRUSTED_ORIGINS=http://153.76.173.3
 DJANGO_DB_PATH=/var/lib/physicschool/db.sqlite3
 ```
 
@@ -43,14 +43,14 @@ DJANGO_DB_PATH=/var/lib/physicschool/db.sqlite3
 2. На сервере (под root или любым пользователем с sudo):
 
    ```bash
-   ssh root@83.220.169.41
+   ssh root@153.76.173.3
    sudo -u deploy /srv/physicschool/PhysicSchool/deploy/deploy.sh
    ```
 
 Скрипт `deploy.sh` делает: `git pull --ff-only` → `pip install -r requirements.txt` →
 `migrate` → `collectstatic` → `systemctl restart physicschool`.
 
-Проверка: открыть http://83.220.169.41/ и посмотреть логи при проблемах:
+Проверка: открыть http://153.76.173.3/ и посмотреть логи при проблемах:
 `journalctl -u physicschool -n 50 --no-pager`.
 
 ## Первоначальная настройка сервера (уже сделана, для справки и для нового сервера)
@@ -149,7 +149,7 @@ nginx -t && systemctl reload nginx
 
 ## Когда появится домен (HTTPS)
 
-1. Указать A-запись домена на `83.220.169.41`.
+1. Указать A-запись домена на `153.76.173.3`.
 2. В `deploy/nginx.conf` заменить `server_name _;` на `server_name example.ru;`.
 3. `apt-get install -y certbot python3-certbot-nginx && certbot --nginx -d example.ru`.
 4. В `/etc/physicschool.env`: `DJANGO_ALLOWED_HOSTS=example.ru`,

@@ -86,12 +86,12 @@ python manage.py runserver
 4. Выполните на сервере:
 
    ```bash
-   ssh root@83.220.169.41
+   ssh root@153.76.173.3
    sudo -u deploy /srv/physicschool/PhysicSchool/deploy/deploy.sh
    ```
 
    Скрипт делает `git pull` → `pip install` → `migrate` → `collectstatic` → перезапуск сервиса.
-5. Откройте http://83.220.169.41/. Если что-то не работает, смотрите логи:
+5. Откройте http://153.76.173.3/. Если что-то не работает, смотрите логи:
    `journalctl -u physicschool -n 50 --no-pager`.
 
 ### Важно
